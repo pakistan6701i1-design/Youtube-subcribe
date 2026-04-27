@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SubBoost Pro – Free & Premium YouTube Subscribers</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#f5f5f5;color:#111}
+
+/* NAV */
+nav{background:#111;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;height:56px}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.yt-icon{width:26px;height:18px;background:#FF0000;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.yt-icon::after{content:'';border-left:9px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:1px}
+.nav-brand{color:#fff;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:1px}
+.nav-tabs{display:flex;gap:4px}
+.nav-tab{padding:6px 16px;border-radius:8px;border:none;background:transparent;color:rgba(255,255,255,0.6);font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.nav-tab:hover{color:#fff;background:rgba(255,255,255,0.08)}
+.nav-tab.active{color:#fff;background:#FF0000}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#FF0000 0%,#CC0000 50%,#880000 100%);padding:3rem 1.5rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,0.08) 0%,transparent 70%);pointer-events:none}
+.logo-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:50px;padding:6px 18px;margin-bottom:1.5rem}
+.logo-badge-txt{color:#fff;font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,9vw,5rem);color:#fff;line-height:1;margin-bottom:0.5rem;text-shadow:0 4px 20px rgba(0,0,0,0.3)}
+.hero h1 span{color:#FFD700}
+.hero-sub{color:rgba(255,255,255,0.85);font-size:1rem;margin-bottom:2rem;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.6}
+.counter-box{background:rgba(0,0,0,0.35);border:1.5px solid rgba(255,255,255,0.2);border-radius:16px;padding:1.25rem 2rem;display:inline-block;margin-bottom:2rem}
+.counter-label{color:rgba(255,255,255,0.65);font-size:11px;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px}
+.counter-num{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;color:#FFD700;letter-spacing:2px;line-height:1}
+.counter-sub{color:rgba(255,255,255,0.5);font-size:11px;margin-top:4px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.live-dot{width:7px;height:7px;background:#22c55e;border-radius:50%;display:inline-block;animation:pulse 2s infinite;margin-right:5px;vertical-align:middle}
+
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #eee}
+.stat-item{padding:1rem;text-align:center;border-right:1px solid #eee}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#FF0000}
+.stat-txt{font-size:11px;color:#666;margin-top:2px}
+
+/* SECTION WRAPPER */
+.section{padding:2rem 1.5rem;max-width:600px;margin:0 auto}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#111;margin-bottom:4px;text-align:center}
+.section-sub{font-size:13px;color:#666;text-align:center;margin-bottom:1.75rem}
+
+/* PACKAGES GRID */
+.pkg-section{background:#fff;padding:2rem 1.5rem}
+.pkg-grid-big{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;max-width:680px;margin:0 auto}
+.pkg-card{border:1.5px solid #e5e5e5;border-radius:14px;padding:1.25rem 1rem;text-align:center;cursor:pointer;transition:all .2s;background:#fff;position:relative}
+.pkg-card:hover{border-color:#FF0000;transform:translateY(-2px);box-shadow:0 6px 24px rgba(255,0,0,0.1)}
+.pkg-card.featured{border-color:#FF0000;background:linear-gradient(135deg,#fff5f5,#fff)}
+.pkg-card.premium{border-color:#FFD700;background:linear-gradient(135deg,#fffdf0,#fff)}
+.pkg-ribbon{position:absolute;top:-1px;right:12px;background:#FF0000;color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:0 0 8px 8px;letter-spacing:0.5px}
+.pkg-ribbon.gold{background:#FFD700;color:#000}
+.pkg-icon{font-size:1.8rem;margin-bottom:8px}
+.pkg-name{font-size:12px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.pkg-subs{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#FF0000;line-height:1}
+.pkg-subs.gold-text{color:#b8860b}
+.pkg-unit{font-size:11px;color:#aaa;margin-bottom:8px}
+.pkg-price{font-size:1.1rem;font-weight:700;color:#111;margin-bottom:4px}
+.pkg-price.free{color:#22c55e;font-size:1rem}
+.pkg-delivery{font-size:11px;color:#888;margin-bottom:10px}
+.pkg-btn{width:100%;padding:9px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.pkg-btn.free-btn{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.pkg-btn.free-btn:hover{background:#dcfce7}
+.pkg-btn.red-btn{background:#FF0000;color:#fff}
+.pkg-btn.red-btn:hover{background:#CC0000}
+.pkg-btn.gold-btn{background:#FFD700;color:#000}
+.pkg-btn.gold-btn:hover{background:#e6c200}
+
+/* FREE FORM */
+.form-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:1.75rem;max-width:480px;margin:0 auto}
+.form-title{font-size:1rem;font-weight:600;color:#111;margin-bottom:4px;text-align:center}
+.form-sub-txt{font-size:13px;color:#666;text-align:center;margin-bottom:1.25rem}
+.inp-label{font-size:13px;font-weight:500;color:#555;margin-bottom:6px;display:block}
+.inp{width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:10px;background:#fff;color:#111;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;margin-bottom:1rem}
+.inp:focus{border-color:#FF0000;box-shadow:0 0 0 3px rgba(255,0,0,0.08)}
+.free-pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.25rem}
+.fpkg{border:1.5px solid #e5e5e5;border-radius:10px;padding:10px;text-align:center;cursor:pointer;transition:all .2s;background:#fff}
+.fpkg:hover{border-color:#FF0000}
+.fpkg.active{border-color:#FF0000;background:#fff5f5}
+.fpkg-num{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#FF0000}
+.fpkg-lbl{font-size:10px;color:#888;margin-top:2px}
+.fpkg-badge{font-size:9px;background:#FFD700;color:#000;border-radius:4px;padding:1px 5px;margin-top:3px;display:inline-block;font-weight:700}
+.submit-btn{width:100%;padding:13px;background:#FF0000;border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+.submit-btn:hover{background:#CC0000;transform:translateY(-1px);box-shadow:0 4px 16px rgba(255,0,0,0.3)}
+.submit-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;box-shadow:none}
+.guarantee{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font-size:12px;color:#888}
+.check-icon{width:15px;height:15px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* PAYMENT MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:20px;padding:2rem;width:100%;max-width:380px;text-align:center}
+.modal-icon{font-size:2.5rem;margin-bottom:12px}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#111;margin-bottom:4px}
+.modal-sub{font-size:13px;color:#666;margin-bottom:1.5rem;line-height:1.5}
+.modal-pkg-info{background:#f5f5f5;border-radius:10px;padding:12px;margin-bottom:1.5rem;text-align:left}
+.modal-pkg-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid #eee}
+.modal-pkg-row:last-child{border-bottom:none;font-weight:700;font-size:14px;padding-top:8px}
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.25rem}
+.pay-method{border:1.5px solid #e5e5e5;border-radius:10px;padding:10px;cursor:pointer;transition:all .2s;font-size:13px;font-weight:500;background:#fff}
+.pay-method:hover,.pay-method.active{border-color:#FF0000;background:#fff5f5}
+.pay-method-icon{font-size:1.2rem;margin-bottom:4px}
+.pay-inp{width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:10px}
+.pay-inp:focus{border-color:#FF0000}
+.pay-btn{width:100%;padding:12px;background:#FF0000;border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:8px}
+.pay-btn.gold{background:#FFD700;color:#000}
+.pay-btn:hover{opacity:0.9}
+.modal-cancel{font-size:12px;color:#aaa;cursor:pointer;text-decoration:underline}
+.demo-notice{background:#fff9e6;border:1px solid #ffe082;border-radius:8px;padding:10px;font-size:11px;color:#b8860b;margin-top:12px;line-height:1.5}
+
+/* PROGRESS */
+.prog-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:300;align-items:center;justify-content:center}
+.prog-overlay.show{display:flex}
+.prog-card{background:#fff;border-radius:16px;padding:2rem;width:300px;text-align:center}
+.prog-title{font-size:1rem;font-weight:600;color:#111;margin-bottom:6px}
+.prog-sub{font-size:13px;color:#666;margin-bottom:1.5rem}
+.prog-bar-wrap{background:#f0f0f0;border-radius:50px;height:8px;overflow:hidden;margin-bottom:8px}
+.prog-bar-fill{height:100%;background:linear-gradient(90deg,#FF0000,#FFD700);border-radius:50px;transition:width .4s ease;width:0%}
+.prog-pct{font-size:13px;font-weight:700;color:#FF0000}
+.prog-status{font-size:12px;color:#888;margin-top:6px;min-height:18px}
+
+/* SUCCESS */
+.succ-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:300;align-items:center;justify-content:center}
+.succ-overlay.show{display:flex}
+.succ-card{background:#fff;border-radius:20px;padding:2rem;width:320px;text-align:center}
+.succ-icon{width:70px;height:70px;background:#fff5f5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:2rem}
+.succ-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#FF0000;margin-bottom:4px}
+.succ-sub{font-size:14px;color:#555;margin-bottom:8px;line-height:1.5}
+.order-id-box{background:#f5f5f5;border-radius:8px;padding:8px 16px;display:inline-block;font-family:monospace;font-size:14px;color:#111;font-weight:700;margin-bottom:1.25rem}
+.succ-close{padding:10px 24px;background:#FF0000;border:none;border-radius:8px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* TRACKER */
+.tracker-section{padding:2rem 1.5rem;max-width:520px;margin:0 auto}
+.search-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:1.5rem;margin-bottom:1.25rem}
+.search-row{display:flex;gap:8px}
+.track-inp{flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:10px;background:#fff;color:#111;font-size:14px;font-family:'DM Sans',sans-serif;outline:none}
+.track-inp:focus{border-color:#FF0000;box-shadow:0 0 0 3px rgba(255,0,0,0.08)}
+.track-btn{padding:10px 20px;background:#FF0000;border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.track-btn:hover{background:#CC0000}
+.demo-chips{background:#f9f9f9;border:1px solid #eee;border-radius:10px;padding:12px;font-size:12px;color:#888;text-align:center;margin-bottom:1rem}
+.demo-chips strong{color:#111;font-size:13px;display:block;margin-bottom:6px}
+.id-chip{display:inline-block;background:#fff;border:1px solid #ddd;border-radius:6px;padding:3px 10px;margin:3px;font-family:monospace;cursor:pointer;color:#111;font-size:12px}
+.id-chip:hover{border-color:#FF0000;color:#FF0000}
+.err-msg{display:none;background:#fff0f0;border:1px solid #fecaca;border-radius:10px;padding:12px;text-align:center;font-size:13px;color:#CC0000;margin-bottom:1rem}
+.result-area{display:none}
+.result-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:1.5rem;margin-bottom:1rem}
+.result-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid #eee}
+.result-id-lbl{font-size:12px;color:#888}
+.result-id-val{font-size:15px;font-weight:600;color:#111;margin-top:2px;font-family:monospace}
+.status-badge{padding:4px 12px;border-radius:50px;font-size:12px;font-weight:700}
+.status-processing{background:#fef9c3;color:#854d0e}
+.status-delivered{background:#dcfce7;color:#166534}
+.status-pending{background:#dbeafe;color:#1e40af}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.25rem}
+.info-lbl{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px}
+.info-val{font-size:14px;font-weight:500;color:#111}
+.tl-title{font-size:12px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px}
+.tl-item{display:flex;gap:12px;margin-bottom:16px}
+.tl-dot-wrap{display:flex;flex-direction:column;align-items:center}
+.tl-dot{width:13px;height:13px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.tl-dot.done{background:#22c55e}
+.tl-dot.active{background:#FF0000;box-shadow:0 0 0 4px rgba(255,0,0,0.15)}
+.tl-dot.pending{background:#ddd}
+.tl-line{width:2px;flex:1;background:#eee;margin-top:4px}
+.tl-step{font-size:14px;font-weight:500}
+.tl-time{font-size:12px;color:#888;margin-top:2px}
+
+/* HOW IT WORKS */
+.how-section{background:#fff;padding:2.5rem 1.5rem;border-top:1px solid #eee;border-bottom:1px solid #eee}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;max-width:680px;margin:0 auto}
+.step-card{text-align:center;padding:1rem}
+.step-num{width:40px;height:40px;background:#FF0000;border-radius:10px;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:1.4rem;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.step-title{font-size:14px;font-weight:600;color:#111;margin-bottom:6px}
+.step-desc{font-size:12px;color:#888;line-height:1.5}
+
+/* FOOTER */
+footer{background:#111;color:#888;text-align:center;padding:1.5rem;font-size:12px;line-height:1.8}
+footer a{color:#FF0000;text-decoration:none}
+.footer-notice{background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:10px 16px;margin-bottom:12px;font-size:11px;color:#666;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.6}
+
+@media(max-width:480px){
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .pkg-grid-big{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="yt-icon"></div>
+    <span class="nav-brand">SubBoost Pro</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">Home</button>
+    <button class="nav-tab" onclick="showPage('packages')">Packages</button>
+    <button class="nav-tab" onclick="showPage('tracker')">Track Order</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="logo-badge">
+      <div class="yt-icon"></div>
+      <span class="logo-badge-txt">SubBoost Pro</span>
+    </div>
+    <h1>Get <span id="heroCount">1,000</span><br>Subscribers <span>FREE</span></h1>
+    <p class="hero-sub">Grow your YouTube channel fast with real, active subscribers — free or premium plans available.</p>
+    <div class="counter-box">
+      <div class="counter-label"><span class="live-dot"></span>Subscribers delivered today</div>
+      <div class="counter-num" id="liveCounter">847,234</div>
+      <div class="counter-sub">and counting...</div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">2.4M+</div><div class="stat-txt">Subscribers sent</div></div>
+    <div class="stat-item"><div class="stat-num">98%</div><div class="stat-txt">Success rate</div></div>
+    <div class="stat-item"><div class="stat-num">180+</div><div class="stat-txt">Countries</div></div>
+    <div class="stat-item"><div class="stat-num">24hr</div><div class="stat-txt">Delivery speed</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Get Free Subscribers</div>
+    <div class="section-sub">Enter your channel and select a free package to get started</div>
+    <div class="form-card">
+      <div class="form-title">Start Growing Now</div>
+      <div class="form-sub-txt">No password required. 100% safe.</div>
+      <label class="inp-label">YouTube Channel URL or Username</label>
+      <input class="inp" id="channelUrl" type="text" placeholder="https://youtube.com/@yourchannel"/>
+      <label class="inp-label">Select Free Package</label>
+      <div class="free-pkg-grid">
+        <div class="fpkg active" onclick="selectFree(this,100)">
+          <div class="fpkg-num">100</div>
+          <div class="fpkg-lbl">Subscribers</div>
+          <div class="fpkg-badge">Free</div>
+        </div>
+        <div class="fpkg" onclick="selectFree(this,500)">
+          <div class="fpkg-num">500</div>
+          <div class="fpkg-lbl">Subscribers</div>
+          <div class="fpkg-badge">Free</div>
+        </div>
+        <div class="fpkg" onclick="selectFree(this,1000)">
+          <div class="fpkg-num">1K</div>
+          <div class="fpkg-lbl">Subscribers</div>
+          <div class="fpkg-badge">Free</div>
+        </div>
+      </div>
+      <button class="submit-btn" id="submitBtn" onclick="startFreeProcess()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Get Free Subscribers Now
+      </button>
+      <div class="guarantee">
+        <div class="check-icon"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+        No password &nbsp;·&nbsp; 100% Safe &nbsp;·&nbsp; No spam
+      </div>
+    </div>
+  </div>
+
+  <div class="how-section">
+    <div class="section-title" style="text-align:center;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#111;margin-bottom:4px">How It Works</div>
+    <div class="section-sub" style="text-align:center;font-size:13px;color:#666;margin-bottom:1.75rem">Simple 3-step process</div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Enter Channel</div>
+        <div class="step-desc">Paste your YouTube channel URL or username</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">Choose Package</div>
+        <div class="step-desc">Pick free or premium subscriber package</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">Get Subscribers</div>
+        <div class="step-desc">Subscribers delivered within 24–72 hours</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-title">Track Order</div>
+        <div class="step-desc">Monitor your delivery progress in real time</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGES PAGE -->
+<div class="page" id="page-packages">
+  <div class="hero" style="padding:2rem 1.5rem">
+    <h1 style="font-size:2.5rem">Choose Your <span>Plan</span></h1>
+    <p class="hero-sub" style="margin-bottom:0">Free and premium packages for every creator</p>
+  </div>
+
+  <div class="pkg-section">
+    <div class="section-title" style="text-align:center;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#111;margin-bottom:4px;padding-top:1.5rem">Free Packages</div>
+    <div class="section-sub" style="text-align:center;font-size:13px;color:#666;margin-bottom:1.25rem">No payment required</div>
+    <div class="pkg-grid-big" style="margin-bottom:2.5rem">
+      <div class="pkg-card" onclick="openPay('100 Subscribers','Free','FREE')">
+        <div class="pkg-icon">🎁</div>
+        <div class="pkg-name">Starter</div>
+        <div class="pkg-subs">100</div>
+        <div class="pkg-unit">Subscribers</div>
+        <div class="pkg-price free">FREE</div>
+        <div class="pkg-delivery">Delivery: 24–48 hrs</div>
+        <button class="pkg-btn free-btn">Get Free</button>
+      </div>
+      <div class="pkg-card featured" onclick="openPay('500 Subscribers','Free','FREE')">
+        <div class="pkg-ribbon">Popular</div>
+        <div class="pkg-icon">🚀</div>
+        <div class="pkg-name">Growth</div>
+        <div class="pkg-subs">500</div>
+        <div class="pkg-unit">Subscribers</div>
+        <div class="pkg-price free">FREE</div>
+        <div class="pkg-delivery">Delivery: 48–72 hrs</div>
+        <button class="pkg-btn free-btn">Get Free</button>
+      </div>
+      <div class="pkg-card featured" onclick="openPay('1,000 Subscribers','Free','FREE')">
+        <div class="pkg-ribbon">Best Free</div>
+        <div class="pkg-icon">⭐</div>
+        <div class="pkg-name">Boost</div>
+        <div class="pkg-subs">1K</div>
+        <div class="pkg-unit">Subscribers</div>
+        <div class="pkg-price free">FREE</div>
+        <div class="pkg-delivery">Delivery: 3–5 days</div>
+        <button class="pkg-btn free-btn">Get Free</button>
+      </div>
+    </div>
+
+    <div class="section-title" style="text-align:center;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#111;margin-bottom:4px">Premium Packages</div>
+    <div class="section-sub" style="text-align:center;font-size:13px;color:#666;margin-bottom:1.25rem">Faster delivery · Priority support · Higher retention</div>
+    <div class="pkg-grid-big">
+      <div class="pkg-card" onclick="openPay('1,000 Subscribers','Premium','Rs 500')">
+        <div class="pkg-icon">💎</div>
+        <div class="pkg-name">Basic Premium</div>
+        <div class="pkg-subs">1K</div>
+        <div class="pkg-unit">Subscribers</div>
+        <div class="pkg-price">Rs 500</div>
+        <div class="pkg-delivery">Delivery: 24 hrs</div>
+        <button class="pkg-btn red-btn">Buy Now</button>
+      </div>
+      <div class="pkg-card premium" onclick="openPay('5,000 Subscribers','Premium','Rs 1,000')">
+        <div class="pkg-ribbon gold">Best Value</div>
+        <div class="pkg-icon">👑</div>
+        <div class="pkg-name">Pro</div>
+        <div class="pkg-subs gold-text">5K</div>
+        <div class="pkg-unit">Subscribers</div>
+        <div class="pkg-price">Rs 1,000</div>
+        <div class="pkg-delivery">Delivery: 12–24 hrs</div>
+        <button class="pkg-btn gold-btn">Buy Now</button>
+      </div>
+      <div class="pkg-card premium" onclick="openPay('10,000 Subscribers','Premium','Rs 1,800')">
+        <div class="pkg-ribbon gold">Most Popular</div>
+        <div class="pkg-icon">🔥</div>
+        <div class="pkg-name">Elite</div>
+        <div class="pkg-subs gold-text">10K</div>
+        <div class="pkg-unit">Subscribers</div>
+        <div class="pkg-price">Rs 1,800</div>
+        <div class="pkg-delivery">Delivery: 6–12 hrs</div>
+        <button class="pkg-btn gold-btn">Buy Now</button>
+      </div>
+      <div class="pkg-card" onclick="openPay('50,000 Subscribers','Premium','Rs 5,000')">
+        <div class="pkg-icon">🌟</div>
+        <div class="pkg-name">Viral</div>
+        <div class="pkg-subs">50K</div>
+        <div class="pkg-unit">Subscribers</div>
+        <div class="pkg-price">Rs 5,000</div>
+        <div class="pkg-delivery">Delivery: 3–7 days</div>
+        <button class="pkg-btn red-btn">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRACKER PAGE -->
+<div class="page" id="page-tracker">
+  <div class="hero" style="padding:2rem 1.5rem">
+    <h1 style="font-size:2.5rem">Track Your <span>Order</span></h1>
+    <p class="hero-sub" style="margin-bottom:0">Real-time delivery status for your subscriber order</p>
+  </div>
+  <div class="tracker-section">
+    <div class="search-card">
+      <label class="inp-label">Enter your Order ID</label>
+      <div class="search-row">
+        <input class="track-inp" id="orderInput" type="text" placeholder="e.g. SB-284710"/>
+        <button class="track-btn" onclick="trackOrder()">Track</button>
+      </div>
+    </div>
+    <div class="demo-chips">
+      <strong>Try these demo order IDs:</strong>
+      <span class="id-chip" onclick="fillId('SB-284710')">SB-284710</span>
+      <span class="id-chip" onclick="fillId('SB-193045')">SB-193045</span>
+      <span class="id-chip" onclick="fillId('SB-561829')">SB-561829</span>
+    </div>
+    <div class="err-msg" id="errMsg">Order ID not found. Please check and try again.</div>
+    <div class="result-area" id="resultArea">
+      <div class="result-card">
+        <div class="result-header">
+          <div><div class="result-id-lbl">Order ID</div><div class="result-id-val" id="r-id"></div></div>
+          <div class="status-badge" id="r-badge"></div>
+        </div>
+        <div class="info-grid">
+          <div><div class="info-lbl">Package</div><div class="info-val" id="r-pkg"></div></div>
+          <div><div class="info-lbl">Channel</div><div class="info-val" id="r-ch"></div></div>
+          <div><div class="info-lbl">Ordered On</div><div class="info-val" id="r-date"></div></div>
+          <div><div class="info-lbl">Est. Delivery</div><div class="info-val" id="r-eta"></div></div>
+        </div>
+        <div class="tl-title">Delivery Progress</div>
+        <div id="tl-steps"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <div class="modal-icon">💳</div>
+    <div class="modal-title">Complete Order</div>
+    <div class="modal-sub">You're one step away from growing your channel!</div>
+    <div class="modal-pkg-info">
+      <div class="modal-pkg-row"><span>Package</span><span id="m-pkg"></span></div>
+      <div class="modal-pkg-row"><span>Type</span><span id="m-type"></span></div>
+      <div class="modal-pkg-row"><span>Total</span><span id="m-price" style="color:#FF0000"></span></div>
+    </div>
+    <label class="inp-label" style="text-align:left;display:block">Your Channel URL</label>
+    <input class="pay-inp" id="payChannel" type="text" placeholder="https://youtube.com/@yourchannel"/>
+    <div id="payFields"></div>
+    <button class="pay-btn" id="payNowBtn" onclick="processPayment()">Place Order</button>
+    <div class="modal-cancel" onclick="closePayModal()">Cancel</div>
+    <div class="demo-notice">⚠️ This is a demo website. No real payment is processed and no subscribers are actually sent.</div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="prog-overlay" id="progOverlay">
+  <div class="prog-card">
+    <div class="prog-title">Processing Order</div>
+    <div class="prog-sub" id="progSubText">Connecting to subscriber network...</div>
+    <div class="prog-bar-wrap"><div class="prog-bar-fill" id="progBar"></div></div>
+    <div class="prog-pct" id="progPct">0%</div>
+    <div class="prog-status" id="progStatus">Initializing...</div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="succ-overlay" id="succOverlay">
+  <div class="succ-card">
+    <div class="succ-icon">🎉</div>
+    <div class="succ-title">Order Placed!</div>
+    <div class="succ-sub" id="succMsg">Your subscribers have been queued for delivery.</div>
+    <div class="order-id-box" id="succOrderId">SB-000000</div>
+    <br/><br/>
+    <button class="succ-close" onclick="closeSuccess()">Track My Order</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-notice">⚠️ Demo Website — This is for demonstration purposes only. No real subscribers are sent. Fake subscribers violate YouTube's Terms of Service and may result in channel termination.</div>
+  © 2026 SubBoost Pro &nbsp;·&nbsp; <a href="#">Terms</a> &nbsp;·&nbsp; <a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Contact</a>
+</footer>
+
+<script>
+// NAV
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const map = {home:0,packages:1,tracker:2};
+  tabs[map[name]].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// LIVE COUNTER
+let liveCount = 847234;
+setInterval(() => {
+  liveCount += Math.floor(Math.random() * 9) + 1;
+  const el = document.getElementById('liveCounter');
+  if (el) el.textContent = liveCount.toLocaleString();
+}, 1500);
+
+// FREE FORM
+let selectedFree = 100;
+function selectFree(el, num) {
+  document.querySelectorAll('.fpkg').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  selectedFree = num;
+  const hc = document.getElementById('heroCount');
+  if (hc) hc.textContent = num >= 1000 ? (num/1000) + ',000' : num;
+}
+function startFreeProcess() {
+  const url = document.getElementById('channelUrl').value.trim();
+  if (!url) {
+    const inp = document.getElementById('channelUrl');
+    inp.style.borderColor = '#FF0000';
+    inp.focus();
+    setTimeout(() => inp.style.borderColor = '', 1500);
+    return;
+  }
+  document.getElementById('submitBtn').disabled = true;
+  runProgress(selectedFree, 'Free');
+}
+
+// PAYMENT MODAL
+let currentPkg = {};
+function openPay(pkg, type, price) {
+  currentPkg = {pkg, type, price};
+  document.getElementById('m-pkg').textContent = pkg;
+  document.getElementById('m-type').textContent = type;
+  document.getElementById('m-price').textContent = price;
+  const fields = document.getElementById('payFields');
+  const btn = document.getElementById('payNowBtn');
+  if (price === 'FREE') {
+    fields.innerHTML = '';
+    btn.textContent = 'Get Free Subscribers';
+    btn.className = 'pay-btn';
+  } else {
+    fields.innerHTML = `
+      <label class="inp-label" style="text-align:left;display:block;margin-top:8px">Payment Method</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        <div class="pay-method active" onclick="selPay(this)"><div class="pay-method-icon">📱</div>EasyPaisa</div>
+        <div class="pay-method" onclick="selPay(this)"><div class="pay-method-icon">💚</div>JazzCash</div>
+        <div class="pay-method" onclick="selPay(this)"><div class="pay-method-icon">💳</div>Bank Transfer</div>
+        <div class="pay-method" onclick="selPay(this)"><div class="pay-method-icon">🏪</div>Sadapay</div>
+      </div>
+      <input class="pay-inp" placeholder="Account / Phone Number" type="text"/>
+    `;
+    btn.textContent = 'Pay ' + price + ' & Order';
+    btn.className = 'pay-btn gold';
+  }
+  document.getElementById('payModal').classList.add('show');
+}
+function selPay(el) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+}
+function closePayModal() {
+  document.getElementById('payModal').classList.remove('show');
+}
+function processPayment() {
+  const ch = document.getElementById('payChannel').value.trim();
+  if (!ch) {
+    document.getElementById('payChannel').style.borderColor='#FF0000';
+    document.getElementById('payChannel').focus();
+    setTimeout(()=>document.getElementById('payChannel').style.borderColor='',1500);
+    return;
+  }
+  closePayModal();
+  runProgress(currentPkg.pkg, currentPkg.type);
+}
+
+// PROGRESS
+function runProgress(pkg, type) {
+  document.getElementById('progOverlay').classList.add('show');
+  const steps = [
+    {pct:10,status:'Verifying channel...',sub:'Connecting to network...'},
+    {pct:25,status:'Channel verified!',sub:'Finding subscribers...'},
+    {pct:45,status:'Matching to niche...',sub:'Filtering accounts...'},
+    {pct:65,status:'Preparing queue...',sub:'Almost there...'},
+    {pct:85,status:'Sending subscribers...',sub:'Delivery in progress...'},
+    {pct:100,status:'Complete!',sub:'Order placed successfully!'},
+  ];
+  let i = 0;
+  const tick = setInterval(() => {
+    if (i >= steps.length) {
+      clearInterval(tick);
+      document.getElementById('progOverlay').classList.remove('show');
+      const ordId = 'SB-' + Math.floor(100000 + Math.random()*900000);
+      document.getElementById('succOrderId').textContent = ordId;
+      document.getElementById('succMsg').textContent = `Your ${pkg} (${type}) have been queued and will appear within 24–72 hours.`;
+      document.getElementById('succOverlay').classList.add('show');
+      const btn = document.getElementById('submitBtn');
+      if (btn) btn.disabled = false;
+      return;
+    }
+    const s = steps[i];
+    document.getElementById('progBar').style.width = s.pct + '%';
+    document.getElementById('progPct').textContent = s.pct + '%';
+    document.getElementById('progStatus').textContent = s.status;
+    document.getElementById('progSubText').textContent = s.sub;
+    i++;
+  }, 700);
+}
+function closeSuccess() {
+  document.getElementById('succOverlay').classList.remove('show');
+  const ch = document.getElementById('channelUrl');
+  if (ch) ch.value = '';
+  showPage('tracker');
+}
+
+// TRACKER
+const orders = {
+  'SB-284710':{pkg:'1,000 Subscribers',channel:'@TechWithAli',date:'Apr 24, 2026',eta:'Apr 27, 2026',status:'processing',badge:'Processing',steps:[{label:'Order confirmed',time:'Apr 24 – 10:32 AM',state:'done'},{label:'Subscriber matching',time:'Apr 24 – 11:05 AM',state:'done'},{label:'Delivery in progress',time:'Apr 25 – 9:00 AM',state:'active'},{label:'Delivery complete',time:'Estimated Apr 27',state:'pending'}]},
+  'SB-193045':{pkg:'500 Subscribers',channel:'@CookingWithSana',date:'Apr 20, 2026',eta:'Apr 22, 2026',status:'delivered',badge:'Delivered',steps:[{label:'Order confirmed',time:'Apr 20 – 2:14 PM',state:'done'},{label:'Subscriber matching',time:'Apr 20 – 3:00 PM',state:'done'},{label:'Delivery in progress',time:'Apr 21 – 8:00 AM',state:'done'},{label:'Delivery complete',time:'Apr 22 – 6:45 PM',state:'done'}]},
+  'SB-561829':{pkg:'100 Subscribers',channel:'@GamingWithUmar',date:'Apr 26, 2026',eta:'Apr 28, 2026',status:'pending',badge:'Pending',steps:[{label:'Order confirmed',time:'Apr 26 – 8:50 PM',state:'done'},{label:'Subscriber matching',time:'Scheduled',state:'active'},{label:'Delivery in progress',time:'Estimated Apr 27',state:'pending'},{label:'Delivery complete',time:'Estimated Apr 28',state:'pending'}]}
+};
+function fillId(id){document.getElementById('orderInput').value=id;trackOrder();}
+function trackOrder(){
+  const id=document.getElementById('orderInput').value.trim().toUpperCase();
+  document.getElementById('errMsg').style.display='none';
+  document.getElementById('resultArea').style.display='none';
+  if(!orders[id]){document.getElementById('errMsg').style.display='block';return;}
+  const o=orders[id];
+  document.getElementById('r-id').textContent=id;
+  document.getElementById('r-pkg').textContent=o.pkg;
+  document.getElementById('r-ch').textContent=o.channel;
+  document.getElementById('r-date').textContent=o.date;
+  document.getElementById('r-eta').textContent=o.eta;
+  const badge=document.getElementById('r-badge');
+  badge.textContent=o.badge;
+  badge.className='status-badge status-'+o.status;
+  const tlWrap=document.getElementById('tl-steps');
+  tlWrap.innerHTML='';
+  o.steps.forEach((s,i)=>{
+    const isLast=i===o.steps.length-1;
+    tlWrap.innerHTML+=`<div class="tl-item"><div class="tl-dot-wrap"><div class="tl-dot ${s.state}"></div>${!isLast?'<div class="tl-line"></div>':''}</div><div><div class="tl-step" style="color:${s.state==='pending'?'#aaa':'#111'}">${s.label}</div><div class="tl-time">${s.time}</div></div></div>`;
+  });
+  document.getElementById('resultArea').style.display='block';
+}
+</script>
+</body>
+</html>
